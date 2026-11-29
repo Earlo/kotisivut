@@ -1,4 +1,5 @@
 import { contentDates } from '@/lib/contentDates';
+import { proMarkkinatalous } from '@/lib/proMarkkinatalous';
 import type { MetadataRoute } from 'next';
 
 const baseUrl = 'https://visapollari.fi';
@@ -17,6 +18,7 @@ const routes: RouteEntry[] = [
   { path: '/blogi/vaalirahoitus', lastModified: contentDates.vaalirahoitus.modified },
   { path: '/budjettipeli', lastModified: contentDates.budjettipeli.modified },
   { path: '/vaalikonevastaukset', lastModified: contentDates.vaalikonevastaukset.modified },
+  { path: proMarkkinatalous.path, lastModified: contentDates.proMarkkinatalous.modified },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

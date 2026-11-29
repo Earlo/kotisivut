@@ -1,8 +1,12 @@
 'use client';
 
+import AnswerStatements from '@/components/AnswerStatements';
 import answerData from '@/data/vaalikonevastaukset.json';
 import { answerAnchorId, explanationAnchorId, questionAnchorId } from '@/lib/answerLinks';
+import { proMarkkinatalous, proMarkkinatalousAnswerGroups } from '@/lib/proMarkkinatalous';
 import { ArrowPathIcon, ChevronDownIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+import type { Route } from 'next';
+import Link from 'next/link';
 import { Fragment, useDeferredValue, useEffect, useMemo, useState } from 'react';
 
 type Language = 'fi' | 'en' | 'sv';
@@ -14,21 +18,25 @@ type VaalikoneResponse = {
   election: string;
   year: number;
   source: string;
+  explanationAddedLater?: boolean;
+  sourcePage?: Route;
 };
 
 type QuestionGroup = {
   id: string;
   question: string;
+  statements?: { a: string; b: string };
   responses: VaalikoneResponse[];
 };
 
 type GroupFilter = 'all' | 'repeated';
 
-const questions: QuestionGroup[] = answerData.map((group) => ({
-  question: group.question,
-  id: questionAnchorId(group.question),
-  responses: group.responses.map((answer) => Object.assign({ id: answerAnchorId(group.question, answer) }, answer)),
-}));
+const questions: QuestionGroup[] = [...answerData, ...proMarkkinatalousAnswerGroups].map((group) =>
+  Object.assign({}, group, {
+    id: questionAnchorId(group.question),
+    responses: group.responses.map((answer) => Object.assign({ id: answerAnchorId(group.question, answer) }, answer)),
+  }),
+);
 const responseCount = questions.reduce((total, group) => total + group.responses.length, 0);
 const years = questions.flatMap((group) => group.responses.map((answer) => answer.year));
 const yearRange = `${Math.min(...years)}–${Math.max(...years)}`;
@@ -84,7 +92,7 @@ function ExplanationText({ text }: { text: string }) {
   });
 }
 
-const normalizeForSearch = (value: string) => value.toLocaleLowerCase('fi-FI').trim();
+const normalizeForSearch = (value: string) => value.toLocaleLowerCase('fi-FI').trim().replace(/\s+/g, ' ');
 
 const includesSearch = (value: string, query: string) => normalizeForSearch(value).includes(query);
 
@@ -124,7 +132,9 @@ function Answer({ answer }: { answer: VaalikoneResponse }) {
           explanations.map(({ language, explanation }) => (
             <div key={language} id={explanationAnchorId(answer.id, language)} lang={language} className="scroll-mt-6">
               <div className="mb-1 flex items-center gap-3">
-                <p className="text-xs font-bold tracking-wider text-gray-500 uppercase">{languageLabels[language]}</p>
+                <p className="text-xs font-bold tracking-wider text-gray-500 uppercase">
+                  {answer.explanationAddedLater ? 'Jälkikäteen kirjoitettu perustelu' : languageLabels[language]}
+                </p>
                 <FragmentLink
                   id={explanationAnchorId(answer.id, language)}
                   label={`Linkki perusteluun (${language}): ${answer.election}, ${answer.source}`}
@@ -139,6 +149,15 @@ function Answer({ answer }: { answer: VaalikoneResponse }) {
           <p className="text-sm text-gray-500 italic">Perustelua ei annettu.</p>
         )}
       </div>
+
+      {answer.sourcePage && (
+        <Link
+          href={answer.sourcePage}
+          className="mt-3 inline-block text-sm font-semibold text-blue-700 hover:underline"
+        >
+          Vastaus hakemuksen sivulla
+        </Link>
+      )}
     </section>
   );
 }
@@ -180,6 +199,7 @@ function QuestionCard({ group, linkedOutsideFilters }: { group: QuestionGroup; l
         </summary>
         <div className="space-y-3 border-t border-gray-100 px-5 py-5 sm:px-6 sm:py-6">
           <FragmentLink id={group.id} label={`Linkki kysymykseen: ${group.question}`} />
+          {group.statements && <AnswerStatements {...group.statements} />}
           {group.responses.map((answer) => (
             <Answer key={answer.id} answer={answer} />
           ))}
@@ -245,6 +265,9 @@ export default function VaalikonevastauksetClient() {
           const matchesQuery =
             !normalizedSearch ||
             includesSearch(group.question, normalizedSearch) ||
+            (group.statements &&
+              (includesSearch(group.statements.a, normalizedSearch) ||
+                includesSearch(group.statements.b, normalizedSearch))) ||
             matchingElectionResponses.some(
               (answer) =>
                 includesSearch(answer.response, normalizedSearch) ||
@@ -295,9 +318,15 @@ export default function VaalikonevastauksetClient() {
             Visa Pollarin vaalikonevastaukset {yearRange}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-300">
-            Kaikki vaalikonevastaukseni vuodesta 2023 lähtien yhdessä paikassa. Kun sama kysymys on esitetty useissa
-            vaaleissa, vastaukset ja perustelut näkyvät rinnakkain.
+            Vaalikonevastaukseni vuodesta 2023 lähtien ja vastaukseni Pro-markkinatalous-hakemukseen. Kun sama kysymys
+            on esitetty useissa vaaleissa, vastaukset ja perustelut näkyvät rinnakkain.
           </p>
+          <Link
+            href={proMarkkinatalous.path}
+            className="mt-4 inline-block text-base font-semibold text-blue-300 underline underline-offset-4 hover:text-blue-200"
+          >
+            {proMarkkinatalous.election}
+          </Link>
           <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-5 border-t border-white/15 pt-7">
             <div>
               <dt className="text-sm text-gray-400">Kysymyksiä</dt>
@@ -344,7 +373,7 @@ export default function VaalikonevastauksetClient() {
 
               <div>
                 <label htmlFor="election-filter" className="mb-2 block text-sm font-semibold text-gray-700">
-                  Vaalit
+                  Aineisto
                 </label>
                 <select
                   id="election-filter"
@@ -355,7 +384,7 @@ export default function VaalikonevastauksetClient() {
                   }}
                   className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base text-gray-950 transition outline-none focus:border-blue-500 focus:ring-3 focus:ring-blue-100"
                 >
-                  <option value="all">Kaikki vaalit</option>
+                  <option value="all">Kaikki aineistot</option>
                   {elections.map((electionName) => (
                     <option key={electionName} value={electionName}>
                       {electionName}
@@ -446,8 +475,8 @@ export default function VaalikonevastauksetClient() {
           )}
 
           <p className="mt-12 border-t border-gray-200 pt-6 text-sm leading-6 text-gray-500">
-            Vastaukset ja perustelut on tuotu vaalikoneista sellaisina kuin ne on annettu. Vaalikoneen tarjoaja näkyy
-            jokaisen vastauksen yhteydessä. Vastauksia ei ole muokattu jälkikäteen.
+            Lähde näkyy jokaisen vastauksen yhteydessä. Alkuperäiset vastaukset ja perustelut on tuotu sellaisina kuin
+            ne annettiin. Hakemuksen verkkosivua varten kirjoitetut perustelut on merkitty erikseen.
           </p>
           <p className="mt-2 max-w-2xl text-sm leading-8 text-gray-300">Myötistä itelleni :D mutta tällä mennään.</p>
         </div>

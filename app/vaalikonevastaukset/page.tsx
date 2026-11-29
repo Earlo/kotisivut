@@ -7,7 +7,7 @@ import VaalikonevastauksetClient from './VaalikonevastauksetClient';
 const url = 'https://visapollari.fi/vaalikonevastaukset';
 const title = 'Visa Pollarin vaalikonevastaukset 2023–2026';
 const description =
-  'Visa Pollarin vaalikonevastaukset ja perustelut vuosilta 2023–2026. Toistuvat kysymykset on koottu yhteen.';
+  'Visa Pollarin vaalikonevastaukset ja perustelut vuosilta 2023–2026 sekä vastaukset Pro-markkinatalous-hakemukseen.';
 
 export const metadata = {
   title,
@@ -15,7 +15,7 @@ export const metadata = {
   alternates: { canonical: '/vaalikonevastaukset' },
   openGraph: {
     title,
-    description: 'Kaikki vaalikonevastaukseni ja niiden perustelut yhdessä paikassa.',
+    description,
     url,
     type: 'website',
     images: [{ url: '/vaalikuva_rect.jpg', width: 853, height: 853, alt: 'Visa Pollari' }],

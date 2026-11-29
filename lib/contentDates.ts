@@ -58,6 +58,10 @@ export const contentDates = {
   },
   vaalikonevastaukset: {
     published: '2026-09-13T12:00:00+03:00',
-    modified: '2026-10-03T01:15:35+03:00',
+    modified: '2026-11-27',
+  },
+  proMarkkinatalous: {
+    published: '2026-11-27',
+    modified: '2026-11-27',
   },
 } satisfies Record<string, ContentDates>;

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import answerData from '../data/vaalikonevastaukset.json' with { type: 'json' };
 import { answerAnchorId, explanationAnchorId, questionAnchorId } from '../lib/answerLinks.ts';
+import { proMarkkinatalousAnswerGroups } from '../lib/proMarkkinatalous.ts';
 
 type QuestionGroup = {
   question: string;
@@ -14,7 +15,7 @@ type QuestionGroup = {
   }[];
 };
 
-const questions: QuestionGroup[] = answerData;
+const questions: QuestionGroup[] = [...answerData, ...proMarkkinatalousAnswerGroups];
 
 const links = (groups: QuestionGroup[]) =>
   groups.flatMap((group) => group.responses.map((response) => answerAnchorId(group.question, response))).toSorted();
