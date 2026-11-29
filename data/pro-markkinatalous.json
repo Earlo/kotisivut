@@ -21,7 +21,7 @@
     "a": "Julkinen sektori on nykyisellään liian suuri suhteessa kansantalouteen. Tästä syystä julkista taloutta on sopeutettava ja tehostettava. Hallintoa on kevennettävä, sekä hallintorakenteiden määrää on vähennettävä. Hyvinvointiyhteiskunnan palvelulupaus on määriteltävä uudelleen.",
     "b": "Julkisen sektorin koko ei ole Suomessa ongelma, ja sitä voidaan tarvittaessa vaikka laajentaa palveluiden turvaamiseksi. Hyvinvointiyhteiskunnan nykyisestä palvelulupauksesta tulee pitää kiinni. Tämä turvaa myös julkisen sektorin työpaikat. Julkiset palvelut ovat investointi tulevaisuuteen, eivät taakka kansantaloudelle.",
     "answer": 1,
-    "explanation": "Valtion rooli on syytä arvioida kokonaisvaltaisella tasolla uudestaan. On päätettävä ne asiat jotka todella haluamme tehdä, ja resurssoida ne riittävästi. Samalla jättäen pois turha tauhka. Nykytila, jossa käytännössä mikä vain on hyväksyttävää toimintaa valtiolle, kunahn asialle löytyy tarpeeksi jalolta kuullostava narratiivi, on loputtava."
+    "explanation": "Julkisen sektorin tehtävät on arvioitava kokonaisuutena uudelleen. On päätettävä, mitä todella haluamme julkisilla varoilla tehdä, ja rahoitettava nämä tehtävät riittävästi. Muusta on voitava luopua. Lähes mitä tahansa toimintaa ei voi perustella sillä, että sille löytyy riittävän jalolta kuulostava tavoite."
   },
   {
     "id": "q-000280",
@@ -29,7 +29,7 @@
     "a": "Kuntien sekä hyvinvointialueiden omistamat yhtiöt eivät toimi markkinaehtoisesti. Siksi niiden toimintaa tulee rajoittaa.",
     "b": "Kuntien sekä hyvinvointialueiden omistamien yhtiöiden haitallista vaikutusta markkinoihin on liioiteltu, eikä niiden toiminta yksityisillä markkinoilla ole ongelma.",
     "answer": 2,
-    "explanation": "Valtion, kuntien, tai muiden julkisen toimijoiden tehtävänä ei tulisi olla riskinotto. Luonnolliset monopolit voidaan arvioida tapauskohtaisesti, mutta näitä ei tulisi olla ainakaan kuntatasolla."
+    "explanation": "Kuntien ja hyvinvointialueiden omistamat yhtiöt eivät saa nauttia kilpailuetua julkisen omistajansa vuoksi. Julkisen sektorin tehtävä ei ole kantaa tavallisen liiketoiminnan riskejä. Luonnolliset monopolit ovat poikkeus, joka on arvioitava erikseen."
   },
   {
     "id": "q-000282",
@@ -37,7 +37,7 @@
     "a": "Julkisen talouden velkakriisi tulee ratkaista pääasiassa menoleikkauksilla, vaikka tämä tarkoittaisi palveluiden karsimista ja julkisen sektorin pienentymistä.",
     "b": "Julkisen talouden velkakriisi tulee ratkaista pääasiassa verotuksen keinoin. Veronkorotukset, sekä veropohjan laajentaminen ovat välttämättömiä toimia tulevalla vaalikaudella.",
     "answer": 1,
-    "explanation": "Suomi verottaa itsensä tällä hetkellä jo hengiltä. Kiristämiseen ei ole varaa."
+    "explanation": "Suomi verottaa itsensä jo hengiltä. Uudet veronkorotukset heikentäisivät entisestään työnteon ja yrittämisen kannustimia. Julkinen talous pitää tasapainottaa ensisijaisesti menoja ja julkisen sektorin tehtäviä karsimalla."
   },
   {
     "id": "q-000284",
@@ -45,7 +45,7 @@
     "a": "Perintövero- ja lahjavero tulee poistaa ja korvata se luovutusvoittoverolla. Tämä vapauttaisi yritysten pääomia investointeihin sekä talouden kasvuun.",
     "b": "Perintövero tulee säilyttää, vaikka se mahdollisesti hidastaisi suomalaisten perheyritysten sukupolvenvaihdoksia ja heikentäisi näiden mahdollisuuksia investoida uuteen kasvuun.",
     "answer": 1,
-    "explanation": "Luovutusvoittovero on ilmeinen parannus nykyjärjestelmään."
+    "explanation": "Omistuksen siirtyminen ei itsessään luo rahaa verojen maksamiseen. Perintö- ja lahjaveron korvaaminen luovutusvoittoverolla siirtäisi verotusta omaisuuden myyntihetkeen ja helpottaisi erityisesti yritysten sukupolvenvaihdoksia."
   },
   {
     "id": "q-000286",
@@ -53,7 +53,7 @@
     "a": "Suomalaisen ansiotuloverotuksen tulee kannustaa työntekoon ja olla kansainvälisesti kilpailukykyisellä tasolla, vaikka tämä tarkoittaisi työn verotuksen alentamista. Veronalennuksilla parannetaan suomalaisten ostovoimaa, vauhditetaan talouskasvua sekä lisätään työllisyyttä.",
     "b": "Työn verotusta voidaan kiristää, sillä suomalaiset hyväksyvät laajasti korkean verotuksen tason. Ansiotuloverotuksen progressiota voidaan myös kiristää korkeimmissa tuloluokissa, vaikka tällä olisi talouskasvua hidastava vaikutus.",
     "answer": 1,
-    "explanation": "Ansiotuloverotus ja muut työhön kohdistuvat veroluontoiset maksut ovat kestämättömällä tasolla. Vähintään niin kauan kuin työstä on sellaista ylitarjontaa kuin nyt, niin työn tekemiseen ja teettämiseen ei pitäisi kytkeä yhtään minkäänlaisia lisämaksuja tai -kynnyksiä."
+    "explanation": "Ansiotuloverotus ja muut työhön kohdistuvat veroluonteiset maksut ovat kestämättömällä tasolla. Kun työnhakijoita on enemmän kuin tarjolla olevia työpaikkoja, työn tekemistä ja teettämistä ei pidä vaikeuttaa korkealla verokiilalla. Työn verotusta on kevennettävä merkittävästi."
   },
   {
     "id": "q-000288",
@@ -61,7 +61,7 @@
     "a": "Yhteisöveron tulee olla kansainvälisesti kilpailukykyisellä tasolla ja sitä voidaan tarvittaessa alentaa entisestään. Tämä parantaa yritysten mahdollisuuksia työllistää ja investoida.",
     "b": "Yhteisöveroa tulee korottaa valtion verotulojen lisäämiseksi.",
     "answer": 1,
-    "explanation": "Yhteisövero on haitallinen veromuoto. Yhtiön jakamien osinkojen verotus olisi parempi malli, sillä silloin kannustin uusiin investointeihin olisi parempi."
+    "explanation": "Yrityksen tuloksen verottaminen vähentää varoja, jotka se voisi käyttää uusiin investointeihin. Verottaisin voittoja vasta silloin, kun ne jaetaan yrityksestä omistajille. Näin kannustin investoida liiketoiminnan kehittämiseen olisi nykyistä vahvempi."
   },
   {
     "id": "q-000290",
@@ -93,7 +93,7 @@
     "a": "Tekoälyn laajamittainen käyttöönotto on välttämätöntä julkisen sektorin tuottavuuskriisin ratkaisemiseksi sekä yritysten kilpailukyvyn turvaamiseksi. Suomen tulee olla tekoälyn soveltamisen eturintamassa. Liiallista sääntelyä ja byrokratiaa on vältettävä, jotta innovaatioita ei jarruteta. Julkisella sektorilla tekoälyä tulee hyödyntää ennakkoluulottomasti rutiinityön automatisointiin sekä palveluiden tehostamiseen, vaikka tämä tarkoittaisi työpaikkojen määrän vähenemistä.",
     "b": "Tekoälyn käyttöön liittyy merkittäviä tietosuoja-, turvallisuus- ja eettisiä riskejä, minkä vuoksi sen käyttöä on säänneltävä ja valvottava tiukasti, erityisesti julkisella sektorilla. Julkisen sektorin tuottavuutta ei tule hakea tekoälyllä ihmistyötä korvaamalla, vaan laadukkaat palvelut, tietosuoja ja ihmiskohtaaminen on turvattava ensisijaisesti osaavan henkilöstön voimin.",
     "answer": 1,
-    "explanation": "Tekoäly tekoälyn takia on turhuutta. Julkiselle sektorilla tulisi olla selkeämmät tulostavoitteet ja odotukset. Näiden tavoitteiden saavuttamisessa suuret kielimallit ovat varmasti myös keskeisiä."
+    "explanation": "Tekoäly ei ole itseisarvo. Julkiselle sektorille pitää asettaa selkeät tuottavuus- ja tulostavoitteet, ja tekoälyä tulee käyttää siellä, missä se auttaa saavuttamaan ne. Jos samoja palveluita voidaan tuottaa vähemmällä työmäärällä, sitä ei pidä estää vain nykyisten työpaikkojen säilyttämiseksi. Tietosuojasta ja turvallisuus ovat itsestäänselvyyksiä, ja näiden tulisi tietenkin olla osa asetettuja tavoitteita."
   },
   {
     "id": "q-000298",
@@ -109,7 +109,7 @@
     "a": "Pakollisista ilta- ja viikonloppukorvauksista tulee voida joustaa paikallisesti, jotta palvelualojen yrityksillä on edellytykset pitää ovensa auki ja tarjota työtä. Korkeat työvoimakustannukset iltaisin ja viikonloppuisin johtavat aukioloaikojen supistamiseen ja vaikeuttavat nuorten ja opiskelijoiden työllistymistä. Työaikojen ja korvausten tulee perustua työpaikkakohtaiseen sopimiseen.",
     "b": "Lainsäädännön ja työehtosopimusten mukaiset ilta- ja viikonloppukorvaukset ovat välttämättömiä, sillä epätyypillisinä aikoina tehdystä työstä kuuluu maksaa lisäkorvaus. Lisien poistaminen tai leikkaaminen heikentää matalapalkkaisten palvelualojen työntekijöiden toimeentuloa.",
     "answer": 1,
-    "explanation": "Yleissitovuudesta tulisi luopua. Työnantaja ja työntekijä voivat sopia keskenään, mikäli lisät ovat tarpeellisia."
+    "explanation": "Yleissitovuudesta tulisi luopua."
   },
   {
     "id": "q-000301",
@@ -117,6 +117,6 @@
     "a": "Suomen tulee houkutella myös suuria sähköä kuluttavia teollisuus- ja teknologiainvestointeja ilman pelkoa sähkön loppumisesta. Kasvava sähkön kysyntä synnyttää markkinaehtoisesti lisää puhdasta sähköntuotantoa ja nopeuttaa verkkojen kehittämistä. Investointeja ei pidä jarrutella tai valikoida ennakkoon sähkön riittävyyden varjolla, sillä vahva kysyntä on paras moottori koko energiajärjestelmän kasvulle ja Suomen taloudelle.",
     "b": "Paljon sähköä kuluttavia hankkeita tulee arvioida ja ohjata kriittisesti, jotta ne eivät vaaranna sähkön riittävyyttä, kantaverkon kantokykyä tai nosta kotitalouksien sähkön hintaa. Sähköntuotanto ja siirtoverkot eivät jousta rajattomasti eivätkä rakennu hetkessä. Uusien hankkeiden sijoittumista ja sähkönkäyttöä on voitava säännellä ja asettaa etusijalle hankkeet, jotka tuovat aitoa arvonlisää ja työpaikkoja Suomeen.",
     "answer": 1,
-    "explanation": "Valtiolla ei tulisi mielipidettä siitä, mikä sähkönkäyttö on hyväksyttävää ja mikä ei. Se on markkinoiden tehtävä. Valtion tulee varmistaa että ei ole turhia esteitä investoinneille sähköntuontantoon."
+    "explanation": "Valtion tehtävä ei ole päättää, mikä sähkönkäyttö on hyväksyttävää ja mikä ei. Sähkön kysynnän kasvu luo kannustimet investoida uuteen tuotantoon ja siirtoyhteyksiin. Valtion tulee huolehtia siitä, etteivät tarpeettomat lupa- tai sääntelyesteet jarruta näitä investointeja."
   }
 ]
