@@ -1,7 +1,9 @@
 import { ImageResponse } from 'next/og';
+import { connection } from 'next/server';
 import { candidates } from '../candidates';
 
-export function GET() {
+export async function GET() {
+  await connection();
   const shuffledCandidates = candidates.toSorted(() => 0.5 - Math.random());
 
   const rows = 2;
@@ -50,6 +52,8 @@ export function GET() {
             <img
               src={candidate.imageSrc}
               alt={`${candidate.name} Eurovaalit LIB tulosveikkaus esikatselukuva`}
+              width={imageWidth}
+              height={imageHeight}
               style={{
                 objectFit: 'cover',
                 width: '100%',

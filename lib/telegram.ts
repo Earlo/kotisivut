@@ -82,7 +82,7 @@ function parseTelegramPost(block: string): TelegramPost | null {
 }
 
 export async function getTelegramPosts(): Promise<TelegramPost[]> {
-  'use cache';
+  'use cache: remote';
   cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
 
   const res = await fetch('https://t.me/s/visapollari', {

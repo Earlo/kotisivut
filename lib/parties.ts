@@ -37,7 +37,7 @@ function isParty(value: unknown): value is Party {
 }
 
 export async function getParties(): Promise<Party[]> {
-  'use cache';
+  'use cache: remote';
   cacheLife({ stale: 3600, revalidate: 3600, expire: 86400 });
 
   const res = await fetch('https://puoluerekisteri.fi/publicapi/party/registered', {

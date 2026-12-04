@@ -20,9 +20,9 @@ const nextConfig: NextConfig = {
     );
   },
   experimental: {
+    requestInsights: true,
     typedEnv: true,
     turbopackRustReactCompiler: true,
-    turbopackGc: true,
   },
   images: {
     remotePatterns: [
