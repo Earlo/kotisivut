@@ -29,8 +29,7 @@ updates:
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'weekly'
-      day: 'monday'
+      interval: 'daily'
       time: '06:00'
       timezone: 'Europe/Helsinki'
     groups:
