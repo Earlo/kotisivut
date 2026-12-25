@@ -3,6 +3,7 @@
 import BudjettiKortti from '@/components/budjettipeli/budjettikortti';
 import EuroFormatter from '@/components/budjettipeli/euroja';
 import { useToaster } from '@/components/generic/Toaster';
+import { decodeBudgetChanges, encodeBudgetChanges } from '@/lib/budgetLinks';
 import { cn } from '@/lib/helpers';
 import { useSearchParams } from 'next/navigation';
 import { useState, type FC } from 'react';
@@ -12,44 +13,26 @@ interface BudjettiKorttiProps {
   buduProp?: { [key: string]: number };
 }
 
-function isNumberRecord(value: unknown): value is Record<string, number> {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    Object.values(value).every((item) => typeof item === 'number' && Number.isFinite(item))
-  );
-}
-
 const Budjettipeli: FC<BudjettiKorttiProps> = ({ buduProp }) => {
   const searchParams = useSearchParams();
   const { addToast } = useToaster();
   const search = searchParams.get('data');
   const baselineBudget: Record<string, number> = budjetti;
-  let initialBudu: Record<string, number> = buduProp ? { ...buduProp } : { ...baselineBudget };
+  const [budu, setBudu] = useState(() => {
+    const initialBudu = { ...(buduProp ?? baselineBudget) };
+    if (!search) return initialBudu;
 
-  if (search) {
     try {
-      const decoded = decodeURIComponent(atob(search));
-      const parsed: unknown = JSON.parse(decoded);
-      if (!isNumberRecord(parsed)) {
-        throw new Error('Budget data must contain only finite numbers');
-      }
-
-      const merged: Record<string, number> = { ...initialBudu };
-
-      for (const [key, val] of Object.entries(parsed)) {
-        const baselineValue = baselineBudget[key];
-        if (baselineValue !== undefined && baselineValue !== val) {
-          merged[key] = val;
+      for (const [key, val] of Object.entries(decodeBudgetChanges(search))) {
+        if (Object.hasOwn(baselineBudget, key) && baselineBudget[key] !== val) {
+          initialBudu[key] = val;
         }
       }
-
-      initialBudu = merged;
     } catch (error) {
       console.error('Failed to decode and parse query parameter:', error);
     }
-  }
-  const [budu, setBudu] = useState(initialBudu);
+    return initialBudu;
+  });
   const [currentIndex, setCurrentIndex] = useState(0);
   const budgetKeys = Object.keys(budu);
   const currentItem = budgetKeys[currentIndex] ?? budgetKeys[0] ?? '';
@@ -78,14 +61,8 @@ const Budjettipeli: FC<BudjettiKorttiProps> = ({ buduProp }) => {
         : 'Tulot ja menot ovat samalla tasolla.';
   const balanceTone = total > 0 ? 'text-emerald-300' : total < 0 ? 'text-red-300' : 'text-slate-100';
 
-  const Base64OfChangedPoints = () => {
-    const json = JSON.stringify(changedObjects);
-    const utf8 = encodeURIComponent(json);
-    return btoa(utf8);
-  };
-
   const handleCopyURL = () => {
-    const token = encodeURIComponent(Base64OfChangedPoints());
+    const token = encodeBudgetChanges(changedObjects);
     const url = `${window.location.origin}${window.location.pathname}?data=${token}`;
     navigator.clipboard
       .writeText(url)

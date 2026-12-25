@@ -8,7 +8,7 @@ export async function GET() {
       headers: { 'Cache-Control': 's-maxage=3600, stale-while-revalidate=86400' },
     });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
+    const msg = Error.isError(err) ? err.message : String(err);
     return NextResponse.json({ error: 'INTERNAL_ERROR', message: msg }, { status: 500 });
   }
 }

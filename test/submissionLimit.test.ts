@@ -72,6 +72,24 @@ void describe('submission limits', () => {
     assert.equal(limiter.bucketCount, 5);
   });
 
+  void it('renews address and shared windows that expire between cleanup passes', () => {
+    let timestamp = 0;
+    const limiter = createSubmissionLimiter({ limit: 1, maxAddressBuckets: 1, now: () => timestamp });
+    limiter.consume('comments', undefined);
+    timestamp = 500;
+    limiter.consume('votes', '198.51.100.1');
+    limiter.consume('votes', '198.51.100.2');
+    timestamp = 60_000;
+    assert.throws(() => limiter.consume('votes', '198.51.100.1'), rateLimited(1));
+    assert.throws(() => limiter.consume('votes', undefined), rateLimited(1));
+    timestamp = 60_500;
+    limiter.consume('votes', '198.51.100.1');
+    limiter.consume('votes', undefined);
+    assert.throws(() => limiter.consume('votes', '198.51.100.1'), rateLimited(60));
+    assert.throws(() => limiter.consume('votes', '198.51.100.2'), rateLimited(60));
+    assert.equal(limiter.bucketCount, 2);
+  });
+
   void it('cleans expired buckets so fresh addresses can get independent windows', () => {
     let timestamp = 0;
     const limiter = createSubmissionLimiter({ limit: 1, maxAddressBuckets: 1, now: () => timestamp });

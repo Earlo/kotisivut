@@ -34,14 +34,14 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "oxlint": "1.98.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxlint-tsgolint": "7.1.2000",
     "prettier": "3.10.3",
     "prettier-plugin-packagejson": "3.1.0",
     "prettier-plugin-tailwindcss": "0.8.1",
     "schema-dts": "2.1.0",
     "tailwind-lint": "0.17.3",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "packageManager": "npm@12.2.3",
   "engines": {

@@ -10,7 +10,7 @@ export async function GET() {
       },
     });
   } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
+    const msg = Error.isError(e) ? e.message : String(e);
     return NextResponse.json({ error: `Internal server error ${msg}` }, { status: 500 });
   }
 }

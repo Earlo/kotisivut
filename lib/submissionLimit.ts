@@ -35,26 +35,17 @@ export function createSubmissionLimiter({
       if (timestamp >= nextCleanup) cleanExpired(timestamp);
 
       const key = ip ? `${scope}:${ip}` : undefined;
-      let window = key ? addresses.get(key) : anonymous.get(scope);
-      if (window && window.expiresAt <= timestamp) {
-        window = undefined;
-        if (key) addresses.delete(key);
-        else anonymous.delete(scope);
-      }
+      const createWindow = () => ({ count: 0, expiresAt: timestamp + windowMs });
+      // At capacity, only new addresses share the endpoint's anonymous bucket.
+      const window =
+        key && (addresses.size < maxAddressBuckets || addresses.has(key))
+          ? addresses.getOrInsertComputed(key, createWindow)
+          : anonymous.getOrInsertComputed(scope, createWindow);
 
-      if (!window) {
-        if (key && addresses.size < maxAddressBuckets) {
-          window = { count: 0, expiresAt: timestamp + windowMs };
-          addresses.set(key, window);
-        } else {
-          // Unknown addresses and new addresses at capacity share one bucket per endpoint.
-          // Keep at most maxAddressBuckets address entries plus three anonymous entries.
-          window = anonymous.get(scope);
-          if (!window || window.expiresAt <= timestamp) {
-            window = { count: 0, expiresAt: timestamp + windowMs };
-            anonymous.set(scope, window);
-          }
-        }
+      // A window can expire between cleanup passes.
+      if (window.expiresAt <= timestamp) {
+        window.count = 0;
+        window.expiresAt = timestamp + windowMs;
       }
 
       if (window.count >= limit) {
